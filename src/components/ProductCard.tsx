@@ -33,28 +33,19 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         )}
 
-        {/* Default Image */}
+        {/* Product Image */}
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className="object-cover transition-opacity duration-500 ease-in-out group-hover:opacity-0"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-[1.08]"
         />
-
-        {/* Alternate Hover Image */}
-        {product.thumbnails[1] && (
-          <Image
-            src={product.thumbnails[1]}
-            alt={`${product.name} alternate view`}
-            fill
-            className="object-cover absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100"
-          />
-        )}
 
         {/* Quick Add Button */}
         <button
           onClick={handleAddToCart}
-          className="absolute bottom-4 right-4 bg-[var(--color-brand-white)] text-[var(--color-brand-espresso)] p-3 rounded-full shadow-md transform translate-y-12 opacity-0 transition-all duration-300 ease-premium group-hover:translate-y-0 group-hover:opacity-100 hover:bg-[var(--color-brand-espresso)] hover:text-[var(--color-brand-cream)] z-20"
+          className="absolute bottom-4 right-4 bg-[var(--color-brand-white)] text-[var(--color-brand-espresso)] p-3 rounded-full shadow-md transition-colors duration-300 hover:bg-[var(--color-brand-espresso)] hover:text-[var(--color-brand-cream)] z-20"
           aria-label={`Add ${product.name} to cart`}
         >
           <ShoppingBag className="w-5 h-5" />
@@ -64,7 +55,7 @@ export default function ProductCard({ product }: { product: Product }) {
       {/* Product Details */}
       <div className="flex flex-col gap-1">
         <div className="flex justify-between items-start gap-2">
-          <h3 className="font-playfair text-lg text-[var(--color-brand-espresso)] font-semibold leading-tight group-hover:text-[var(--color-brand-taupe)] transition-colors">
+          <h3 className="font-playfair text-lg text-[var(--color-brand-espresso)] font-semibold leading-tight">
             {product.name}
           </h3>
           <span className="text-body font-semibold text-[var(--color-brand-espresso)]">

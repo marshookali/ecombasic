@@ -10,6 +10,8 @@ export default function Hero() {
           alt="Classic Tote Hero"
           fill
           priority
+          loading="eager"
+          sizes="100vw"
           className="object-cover transform scale-105 transition-transform duration-700 ease-out group-hover:scale-100"
         />
       </div>

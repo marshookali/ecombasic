@@ -65,6 +65,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             alt={product.name}
             fill
             priority
+            sizes="(max-width: 1024px) 100vw, 60vw"
             className="object-cover"
           />
         </div>
@@ -84,7 +85,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 )}
                 aria-label={`View thumbnail ${index + 1}`}
               >
-                <Image src={thumb} alt="" fill className="object-cover" />
+                <Image src={thumb} alt="" fill sizes="(max-width: 1024px) 25vw, 15vw" className="object-cover" />
               </button>
             ))}
           </div>
